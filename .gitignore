@@ -5,7 +5,7 @@ obj_dir/
 __pycache__/
 *.pyc
 
-# Quartus / Vivado intermediate build directories
+# Quartus / Vivado intermediate build directories & auto-generated files
 fpga/db/
 fpga/incremental_db/
 fpga/.Xil/
@@ -13,6 +13,17 @@ fpga/*.jou
 fpga/*.str
 fpga/*.qpf
 fpga/*.qws
+fpga/led_matrix_de1soc.qsf
+fpga/c5_pin_model_dump.txt
+fpga/output_files/*.done
+fpga/output_files/*.jdi
+fpga/output_files/*.sld
+fpga/output_files/*.smsg
+fpga/output_files/*.pin
+fpga/output_files/*.asm.rpt
+fpga/output_files/*.fit.rpt
+fpga/output_files/*.map.rpt
+fpga/output_files/*.map.summary
 
 # Local helper notebooks, copy-paste scratch & personal study notes
 colab/

@@ -1,0 +1,85 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1100mV 85C Model Setup 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 14.988
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.322
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 9.305
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'board_clk'
+Slack : 9.670
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Setup 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 14.931
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.306
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 9.259
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'board_clk'
+Slack : 9.673
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Setup 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 17.241
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.182
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'board_clk'
+Slack : 9.336
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 9.556
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Setup 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 17.460
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 0.171
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~FRACTIONAL_PLL|vcoph[0]'
+Slack : 1.666
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'board_clk'
+Slack : 9.286
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'u_clk_gen|u_altpll|auto_generated|generic_pll1~PLL_OUTPUT_COUNTER|divclk'
+Slack : 9.545
+TNS   : 0.000
+
+------------------------------------------------------------

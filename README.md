@@ -70,6 +70,7 @@ Kontroler **LED Matrix 8×8 Running Text** berbasis SystemVerilog portabel (*ven
 | **Functional Self-Checking TB** | Icarus Verilog 12.0 + Python Golden Model | **PASS** (6/6 checks, 100% FSM coverage `11111`) | [`tb/sim_pass.log`](tb/sim_pass.log) |
 | **FPGA Wrapper Smoke Test** | Icarus Verilog 12.0 | **PASS** (Reset, PLL Lock, 2-FF Sync, 7-Seg `0→2→4→0`) | [`fpga/fpga_wrapper_sim.log`](fpga/fpga_wrapper_sim.log) |
 | **Generic Synthesis & Latch Check** | Yosys 0.33 | **PASS** (945 sel, 173 FF, 0 BRAM, **0 latch**) | [`fpga/yosys_synth_report.log`](fpga/yosys_synth_report.log) |
+| **FPGA Compilation (DE1-SoC)** | Quartus Prime Lite 25.1std (Cyclone V `5CSEMA5F31C6`) | **PASS** (0 errors · **156 ALMs (<1%)** · **187 Registers** · **0 BRAM** · **1 PLL** · **$F_{\max} = 199.52\text{ MHz}$** @ Slow 85°C / **$197.28\text{ MHz}$** @ Slow 0°C · Setup Slack $+14.931\text{ ns}$ · Hold Slack $+0.171\text{ ns}$) | [`fpga/output_files/led_matrix_de1soc.fit.summary`](fpga/output_files/led_matrix_de1soc.fit.summary), [`led_matrix_de1soc.sta.summary`](fpga/output_files/led_matrix_de1soc.sta.summary), [`led_matrix_de1soc.sof`](fpga/output_files/led_matrix_de1soc.sof) |
 
 ---
 

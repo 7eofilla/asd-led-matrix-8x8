@@ -17,6 +17,21 @@ Folder ini mengisolasi seluruh komponen spesifik board/vendor (PLL/MMCM, *2-FF s
 | Indikator PLL Lock | `led_locked` | `LEDR[9]` (`PIN_Y21`) | `LED[15]` (`L1`) |
 | Status FSM 7-Segment | `hex0_n[6:0]` | `HEX0` (`0`=IDLE, `2`=WAIT, `4`=PAUSED) | Digit kanan (`an_n = 4'b1110`) |
 
+## Hasil Kompilasi Resmi (Quartus Prime Lite 25.1std — DE1-SoC Cyclone V `5CSEMA5F31C6`)
+
+| Metrik | Hasil | Sumber Laporan |
+|---|---|---|
+| **Compilation Status** | **Successful (0 errors)** | [`output_files/led_matrix_de1soc.flow.rpt`](output_files/led_matrix_de1soc.flow.rpt) |
+| **Logic Utilization (ALMs)** | **156 / 32,070 (< 1%)** | [`output_files/led_matrix_de1soc.fit.summary`](output_files/led_matrix_de1soc.fit.summary) |
+| **Total Registers (FF)** | **187** | [`output_files/led_matrix_de1soc.fit.summary`](output_files/led_matrix_de1soc.fit.summary) |
+| **Block Memory / DSP** | **0 / 0 (0%)** | [`output_files/led_matrix_de1soc.fit.summary`](output_files/led_matrix_de1soc.fit.summary) |
+| **PLLs Used** | **1 / 6 (17%)** (`altpll`) | [`output_files/led_matrix_de1soc.fit.summary`](output_files/led_matrix_de1soc.fit.summary) |
+| **Board I/O Pins (Wrapper)** | **34 / 457 (7%)** *(core = 25 pin)* | [`output_files/led_matrix_de1soc.fit.summary`](output_files/led_matrix_de1soc.fit.summary) |
+| **$F_{\max}$ (Slow 1100mV 85°C / 0°C)** | **199.52 MHz** / **197.28 MHz** *(target 50 MHz)* | [`output_files/led_matrix_de1soc.sta.rpt`](output_files/led_matrix_de1soc.sta.rpt) |
+| **Worst-Case Setup / Hold Slack** | **+14.931 ns** / **+0.171 ns** *(TNS = 0.000 ns)* | [`output_files/led_matrix_de1soc.sta.summary`](output_files/led_matrix_de1soc.sta.summary) |
+| **Synchronizer Chains (Metastability)** | **4 chains (shortest = 2 registers)** | Quartus Timing Analyzer (`input_sync`) |
+| **Bitstream** | `output_files/led_matrix_de1soc.sof` | [`output_files/led_matrix_de1soc.sof`](output_files/led_matrix_de1soc.sof) |
+
 ## Kompilasi & Output Laporan
 
 * **Intel Altera DE1-SoC (Quartus Prime):**
