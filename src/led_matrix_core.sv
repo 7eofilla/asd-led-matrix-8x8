@@ -28,7 +28,7 @@ module led_matrix_core #(
     output logic [2:0] fsm_state   // Current FSM state code (0..4)
 );
     // -------------------------------------------------------------------------
-    // Control Path: 5-State Enum-Encoded FSM (meets >= 4 states requirement)
+    // Control Path: 5-State Enum-Encoded FSM
     // -------------------------------------------------------------------------
     typedef enum logic [2:0] {
         IDLE        = 3'd0,

@@ -3,8 +3,7 @@
 // Project     : LED Matrix 8x8 Running Text Controller (ACK3DAB3 - ASD)
 // Description : Top-level FPGA board wrapper holding all board/vendor code:
 //               PLL/MMCM, 2-FF switch synchronizer, reset polarity adapter,
-//               and 7-segment FSM state display. Instantiates src/led_matrix_core
-//               100% UNCHANGED!
+//               and 7-segment FSM state display around src/led_matrix_core.
 //
 // Switch Mapping (sw[3:0]):
 //   sw[0] : en        (0 = IDLE, 1 = jalan)
