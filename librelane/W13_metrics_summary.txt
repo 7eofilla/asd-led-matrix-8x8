@@ -1,0 +1,100 @@
+=========================================================================
+ LIBRELANE SKY130A — RINGKASAN METRIK WAJIB SLIDE 7 (led_matrix_core)
+=========================================================================
+
+[1] YOSYS SYNTHESIS
+  Total Synthesized Cells  : 3505
+  Stdcell Count (Final)    : 1150
+  Sequential (Flip-Flops)  : 153
+  Synthesized Area (um^2)  : 19526.2
+  Stdcell Area (um^2)      : 11652.4
+  Check Errors / Latches   : 0 / 0
+
+[2] OPENROAD FLOORPLAN & PLACEMENT
+  Die Bounding Box (um)    : 0.0 0.0 151.81 162.53
+  Die Area (um^2)          : 24673.7
+  Core Bounding Box (um)   : 5.52 10.88 146.28 149.6
+  Core Area (um^2)         : 19526.2
+  Stdcell Utilization (%)  : 0.596758
+  Pin Count (I/O)          : 27
+
+[3] OPENSTA TIMING (TARGET: 50 MHz / 20.0 ns)
+  clock__skew__worst_hold                          = -0.3282702813604984
+  clock__skew__worst_hold__corner:max_ff_n40C_1v95 = -0.3321046587290899
+  clock__skew__worst_hold__corner:max_ss_100C_1v60 = -0.45535440595905563
+  clock__skew__worst_hold__corner:max_tt_025C_1v80 = -0.36894796595478796
+  clock__skew__worst_hold__corner:min_ff_n40C_1v95 = -0.3282702813604984
+  clock__skew__worst_hold__corner:min_ss_100C_1v60 = -0.44736746129401606
+  clock__skew__worst_hold__corner:min_tt_025C_1v80 = -0.3638981163844609
+  clock__skew__worst_hold__corner:nom_ff_n40C_1v95 = -0.3300571298580169
+  clock__skew__worst_hold__corner:nom_ss_100C_1v60 = -0.45118662860674
+  clock__skew__worst_hold__corner:nom_tt_025C_1v80 = -0.366267332386017
+  clock__skew__worst_setup                         = 0.27338171389352006
+  clock__skew__worst_setup__corner:max_ff_n40C_1v95 = 0.27612352075267793
+  clock__skew__worst_setup__corner:max_ss_100C_1v60 = 0.3141725024616421
+  clock__skew__worst_setup__corner:max_tt_025C_1v80 = 0.2874246200178324
+  clock__skew__worst_setup__corner:min_ff_n40C_1v95 = 0.27338171389352006
+  clock__skew__worst_setup__corner:min_ss_100C_1v60 = 0.3102578282105236
+  clock__skew__worst_setup__corner:min_tt_025C_1v80 = 0.2845788130139014
+  clock__skew__worst_setup__corner:nom_ff_n40C_1v95 = 0.2743956250994343
+  clock__skew__worst_setup__corner:nom_ss_100C_1v60 = 0.31190603760392105
+  clock__skew__worst_setup__corner:nom_tt_025C_1v80 = 0.28577260811046806
+  timing__hold__tns                                = 0
+  timing__hold__tns__corner:max_ff_n40C_1v95       = 0
+  timing__hold__tns__corner:max_ss_100C_1v60       = 0
+  timing__hold__tns__corner:max_tt_025C_1v80       = 0
+  timing__hold__tns__corner:min_ff_n40C_1v95       = 0
+  timing__hold__tns__corner:min_ss_100C_1v60       = 0
+  timing__hold__tns__corner:min_tt_025C_1v80       = 0
+  timing__hold__tns__corner:nom_ff_n40C_1v95       = 0
+  timing__hold__tns__corner:nom_ss_100C_1v60       = 0
+  timing__hold__tns__corner:nom_tt_025C_1v80       = 0
+  timing__hold__ws                                 = 0.10789930365699703
+  timing__hold__ws__corner:max_ff_n40C_1v95        = 0.1104723566116392
+  timing__hold__ws__corner:max_ss_100C_1v60        = 0.9189582688247478
+  timing__hold__ws__corner:max_tt_025C_1v80        = 0.3242354809747181
+  timing__hold__ws__corner:min_ff_n40C_1v95        = 0.10789930365699703
+  timing__hold__ws__corner:min_ss_100C_1v60        = 0.9085271681018705
+  timing__hold__ws__corner:min_tt_025C_1v80        = 0.31572778618525027
+  timing__hold__ws__corner:nom_ff_n40C_1v95        = 0.10949508276657371
+  timing__hold__ws__corner:nom_ss_100C_1v60        = 0.9132844738969351
+  timing__hold__ws__corner:nom_tt_025C_1v80        = 0.3197863731000059
+  timing__setup__tns                               = 0
+  timing__setup__tns__corner:max_ff_n40C_1v95      = 0
+  timing__setup__tns__corner:max_ss_100C_1v60      = 0
+  timing__setup__tns__corner:max_tt_025C_1v80      = 0
+  timing__setup__tns__corner:min_ff_n40C_1v95      = 0
+  timing__setup__tns__corner:min_ss_100C_1v60      = 0
+  timing__setup__tns__corner:min_tt_025C_1v80      = 0
+  timing__setup__tns__corner:nom_ff_n40C_1v95      = 0
+  timing__setup__tns__corner:nom_ss_100C_1v60      = 0
+  timing__setup__tns__corner:nom_tt_025C_1v80      = 0
+  timing__setup__ws                                = 7.45606442135896
+  timing__setup__ws__corner:max_ff_n40C_1v95       = 13.09509693301991
+  timing__setup__ws__corner:max_ss_100C_1v60       = 7.45606442135896
+  timing__setup__ws__corner:max_tt_025C_1v80       = 11.673970565100205
+  timing__setup__ws__corner:min_ff_n40C_1v95       = 13.207442624505132
+  timing__setup__ws__corner:min_ss_100C_1v60       = 7.577037878257158
+  timing__setup__ws__corner:min_tt_025C_1v80       = 11.839624726843494
+  timing__setup__ws__corner:nom_ff_n40C_1v95       = 13.147568739182958
+  timing__setup__ws__corner:nom_ss_100C_1v60       = 7.507966016960434
+  timing__setup__ws__corner:nom_tt_025C_1v80       = 11.752183558951012
+  >>> Estimated Worst-Case Fmax (Tmin=12.544 ns) : 79.72 MHz
+
+[4] OPENROAD / OPENSTA POWER
+  power__internal__total                           = 0.0009390891646035016
+  power__leakage__total                            = 2.224930817362747e-08
+  power__switching__total                          = 0.00030774768674746156
+  power__total                                     = 0.001246859086677432
+
+[5] ROUTING & SIGNOFF (TARGET: DRC=0, LVS=0, ANTENNA=0)
+  Total Wirelength (um)    : 20511
+  Total Vias               : 6180
+  Routing DRC Errors       : 0
+  Magic DRC Violations     : 0
+  KLayout DRC Violations   : 0
+  Netgen LVS Errors        : 0
+  Netgen LVS Unmatched Pin : 0
+  Antenna Pin Violations   : 0
+  Antenna Net Violations   : 0
+=========================================================================

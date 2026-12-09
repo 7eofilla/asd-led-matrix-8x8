@@ -54,23 +54,42 @@ Kontroler **LED Matrix 8×8 Running Text** berbasis SystemVerilog portabel (*ven
 │   ├── build_vivado.tcl        #   Skrip kompilasi Vivado
 │   ├── fpga_wrapper_sim.log    #   Log smoke test wrapper (PASS)
 │   └── yosys_synth_report.log  #   Log sintesis generik Yosys (945 sel, 173 FF, 0 latch)
-├── librelane/                  # Konfigurasi RTL-to-GDSII Sky130 (W13)
-│   └── config.json
-└── docs/                       # Dokumentasi spesifikasi & laporan
-    └── W11-Spesifikasi-dan-Arsitektur.md
+├── librelane/                  # Implementasi ASIC RTL-to-GDSII Sky130 (W13)
+│   ├── config.json             #   Konfigurasi LibreLane Classic Flow (50 MHz)
+│   ├── README-ASIC.md          #   Ringkasan hasil signoff Sky130
+│   ├── W13_metrics_summary.txt #   Ringkasan metrik terstruktur (Slide 7)
+│   ├── led_matrix_core_gds.png #   Render layout silikon GDSII
+│   ├── final/                  #   led_matrix_core.gds, led_matrix_core.nl.v, metrics.json
+│   └── reports/                #   Laporan Yosys, OpenSTA, OpenROAD, Magic/KLayout DRC, Netgen LVS
+└── docs/                       # Dokumentasi spesifikasi & analisis (W11–W16)
+    ├── W11-Spesifikasi-dan-Arsitektur.md
+    └── W13-Analisis-Log-LibreLane-dan-FPGA-vs-ASIC.md
 ```
 
 ---
 
-## Ringkasan Hasil Verifikasi (W12)
+## Ringkasan Hasil Verifikasi, FPGA & ASIC (W12–W13)
 
-| Pengujian | Tool | Hasil | Bukti Log |
+| Pengujian / Tahap | Tool | Hasil | Bukti Log |
 |---|---|---|---|
 | **Lint Core & Wrapper** | Verilator `-Wall` | **PASS** (0 warnings, 0 errors) | [`tb/verilator_lint.log`](tb/verilator_lint.log) |
 | **Functional Self-Checking TB** | Icarus Verilog 12.0 + Python Golden Model | **PASS** (6/6 checks, 100% FSM coverage `11111`) | [`tb/sim_pass.log`](tb/sim_pass.log) |
 | **FPGA Wrapper Smoke Test** | Icarus Verilog 12.0 | **PASS** (Reset, PLL Lock, 2-FF Sync, 7-Seg `0→2→4→0`) | [`fpga/fpga_wrapper_sim.log`](fpga/fpga_wrapper_sim.log) |
 | **Generic Synthesis & Latch Check** | Yosys 0.33 | **PASS** (945 sel, 173 FF, 0 BRAM, **0 latch**) | [`fpga/yosys_synth_report.log`](fpga/yosys_synth_report.log) |
-| **FPGA Compilation (DE1-SoC)** | Quartus Prime Lite 25.1std (Cyclone V `5CSEMA5F31C6`) | **PASS** (0 errors · **156 ALMs (<1%)** · **187 Registers** · **0 BRAM** · **1 PLL** · **$F_{\max} = 199.52\text{ MHz}$** @ Slow 85°C / **$197.28\text{ MHz}$** @ Slow 0°C · Setup Slack $+14.931\text{ ns}$ · Hold Slack $+0.171\text{ ns}$) | [`fpga/output_files/led_matrix_de1soc.fit.summary`](fpga/output_files/led_matrix_de1soc.fit.summary), [`led_matrix_de1soc.sta.summary`](fpga/output_files/led_matrix_de1soc.sta.summary), [`led_matrix_de1soc.sof`](fpga/output_files/led_matrix_de1soc.sof) |
+| **FPGA Compilation (DE1-SoC)** | Quartus Prime Lite 25.1std (Cyclone V `5CSEMA5F31C6`) | **PASS** (0 errors · **156 ALMs (<1%)** · **187 Registers** · **0 BRAM** · **1 PLL** · **$F_{\max} = 199,52\text{ MHz}$** @ Slow 85°C · Setup Slack `+14,931 ns` · Hold Slack `+0,171 ns`) | [`fpga/output_files/led_matrix_de1soc.fit.summary`](fpga/output_files/led_matrix_de1soc.fit.summary), [`led_matrix_de1soc.sta.summary`](fpga/output_files/led_matrix_de1soc.sta.summary), [`led_matrix_de1soc.sof`](fpga/output_files/led_matrix_de1soc.sof) |
+| **ASIC RTL-to-GDSII (Sky130)** | LibreLane (`sky130A` / `sky130_fd_sc_hd`) | **PASS** (**Magic DRC 0** · **KLayout DRC 0** · **Netgen LVS Clean** · **Antenna 0** · **591 sel sintesis / 1.150 stdcell final / 153 FF** · Die **`151,81 × 162,53 µm` (`0,0247 mm²`)** · Util **`59,68%`** · Setup Slack **`+7,456 ns`** / $F_{\max} = 79,72\text{ MHz}$ SS (`121,24 MHz` TT) · Hold Slack **`+0,108 ns`** · Power **`1,065 mW`** TT) | [`librelane/final/gds/led_matrix_core.gds`](librelane/final/gds/led_matrix_core.gds), [`librelane/led_matrix_core_gds.png`](librelane/led_matrix_core_gds.png), [`docs/W13-Analisis-Log-LibreLane-dan-FPGA-vs-ASIC.md`](docs/W13-Analisis-Log-LibreLane-dan-FPGA-vs-ASIC.md) |
+
+---
+
+## Perbandingan Singkat: FPGA (DE1-SoC) vs. ASIC (Sky130)
+
+| Metrik | FPGA — DE1-SoC (Cyclone V 28 nm) | ASIC — Sky130 (`sky130_fd_sc_hd` 130 nm) |
+|---|---|---|
+| **Resource / Sel** | `156 ALMs (<1%)` + `187 FF` + `1 PLL` | `591` sel sintesis (`1.150` stdcell final) + `153 FF` |
+| **Luas Silikon** | Fabric FPGA siap pakai | **`151,81 × 162,53 µm` (`0,0247 mm²`)**, util `59,68%` |
+| **$F_{\max}$ (Target 50 MHz)** | **`199,52 MHz`** (Slow 85°C) | **`79,72 MHz`** (Worst SS + 4 ns I/O) / **`150,08 MHz`** (reg-to-reg SS) / **`121,24 MHz`** (Typical TT) |
+| **Daya Total** | Skala ratusan mW (board FPGA) | **`1,065 mW`** (Typical TT @ 50 MHz, Leakage `11,33 nW`) |
+| **Signoff / Artefak** | `0 errors` · `led_matrix_de1soc.sof` | **DRC 0, LVS Clean, Antenna 0** · `led_matrix_core.gds` |
 
 ---
 
@@ -89,4 +108,7 @@ vvp tb/sim_core.out
 
 # 3. Kompilasi FPGA (Intel DE1-SoC / Quartus Prime)
 quartus_sh -t fpga/build_quartus.tcl
+
+# 4. ASIC RTL-to-GDSII (LibreLane Sky130)
+cd librelane && librelane --pdk sky130A config.json
 ```
