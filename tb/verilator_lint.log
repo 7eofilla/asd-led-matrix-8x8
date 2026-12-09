@@ -1,0 +1,9 @@
+=====================================================================
+ 1) VERILATOR LINT (-Wall): PORTABLE CORE (led_matrix_core)
+=====================================================================
+[PASS] led_matrix_core: 0 warnings, 0 errors!
+
+=====================================================================
+ 2) VERILATOR LINT (-Wall): FPGA WRAPPER (led_matrix_fpga_top)
+=====================================================================
+[PASS] led_matrix_fpga_top: 0 warnings, 0 errors!

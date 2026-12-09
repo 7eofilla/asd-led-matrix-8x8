@@ -1,0 +1,40 @@
+VCD info: dumpfile tb/led_matrix.vcd opened for output.
+=====================================================================
+ SELF-CHECKING TESTBENCH: led_matrix_core (50 MHz, 8x8 LED Matrix)
+=====================================================================
+[PASS] Test 1: Reset & IDLE (row_out=0x00, col_out=0x00)
+[PASS] Test 3a: Masuk PAUSED & seluruh 8 kolom tetap me-refresh (col_seen=0xFF)
+[PASS] Test 3b: Frame 'TELKOM' (Fast) vs Golden | Frame = 0x7f00414949497f00
+  Tampilan 8x8: 'TELKOM' (Fast Scroll)
+  +--------+
+  |.#####.#|
+  |.#.....#|
+  |.#.....#|
+  |.####..#|
+  |.#.....#|
+  |.#.....#|
+  |.#####.#|
+  |........|
+  +--------+
+[PASS] Test 3c: Frame 'TELKOM' (Slow) vs Golden | Frame = 0x4040407f00414949
+[PASS] Test 4: Frame 'ASD 26' vs Golden Model | Frame = 0x003149494946007e
+  Tampilan 8x8: 'ASD 26' (Msg Switch)
+  +--------+
+  |...####.|
+  |#.#.....|
+  |#.#.....|
+  |#..###..|
+  |#.....#.|
+  |#.....#.|
+  |#.####..|
+  |........|
+  +--------+
+[PASS] Test 5: Disable en=0 kembali bersih ke IDLE
+
+=====================================================================
+ FSM STATE COVERAGE: state_hit = 11111 (target: 11111 = 5/5 = 100%)
+   IDLE(0)=1 | LOAD_CHAR(1)=1 | WAIT_SCROLL(2)=1 | SHIFT_COL(3)=1 | PAUSED(4)=1
+---------------------------------------------------------------------
+ [PASS] SEMUA 6 UJI LULUS & 100% FSM STATE COVERAGE TERCAPAI!
+=====================================================================
+tb/tb_led_matrix_core.sv:244: $finish called at 5711000 (1ps)

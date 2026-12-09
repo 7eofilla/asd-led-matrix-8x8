@@ -1,0 +1,20 @@
+# Temporary simulation & build files
+*.vvp
+*.o
+obj_dir/
+__pycache__/
+*.pyc
+
+# Quartus / Vivado intermediate build directories
+fpga/db/
+fpga/incremental_db/
+fpga/.Xil/
+fpga/*.jou
+fpga/*.str
+fpga/*.qpf
+fpga/*.qws
+
+# Local helper notebooks, copy-paste scratch & personal study notes
+colab/
+eda_playground/
+docs/Panduan-Lengkap-W12-dan-FPGA.md

@@ -1,0 +1,4 @@
+[GOLDEN] Generated 3 reference 8x8 frames -> /content/led_matrix_w12/tb/expected_frames.hex
+  - Frame 0 — Test 3a: PAUSED 'TELKOM' (Fast Scroll): 0x7F00414949497F00
+  - Frame 1 — Test 3b: Resume 'TELKOM' (Slow Scroll): 0x4040407F00414949
+  - Frame 2 — Test 4: Dynamic Switch 'ASD 26' (Fast): 0x003149494946007E

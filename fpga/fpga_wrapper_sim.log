@@ -1,0 +1,3 @@
+VCD info: dumpfile fpga/fpga_wrapper.vcd opened for output.
+[PASS] FPGA Wrapper Smoke Test PASSED (Reset, PLL Lock, 2-FF Sync, 7-Seg 0->2->4->0)!
+fpga/tb_fpga_wrapper.sv:103: $finish called at 511000 (1ps)

@@ -1,0 +1,1537 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `
+    read_verilog -sv src/font_rom.sv src/display_scanner.sv src/led_matrix_core.sv;
+    synth -top led_matrix_core;
+    check -assert;
+    stat
+' --
+
+1. Executing Verilog-2005 frontend: src/font_rom.sv
+Parsing SystemVerilog input from `src/font_rom.sv' to AST representation.
+Generating RTLIL representation for module `\font_rom'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/display_scanner.sv
+Parsing SystemVerilog input from `src/display_scanner.sv' to AST representation.
+Generating RTLIL representation for module `\display_scanner'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: src/led_matrix_core.sv
+Parsing SystemVerilog input from `src/led_matrix_core.sv' to AST representation.
+Generating RTLIL representation for module `\led_matrix_core'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \led_matrix_core
+Used module:     \display_scanner
+Used module:     \font_rom
+Parameter \SCAN_DIV = 16'1100001101010000
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\display_scanner'.
+Parameter \SCAN_DIV = 16'1100001101010000
+Generating RTLIL representation for module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+
+4.1.3. Analyzing design hierarchy..
+Top module:  \led_matrix_core
+Used module:     $paramod\display_scanner\SCAN_DIV=16'1100001101010000
+Used module:     \font_rom
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \led_matrix_core
+Used module:     $paramod\display_scanner\SCAN_DIV=16'1100001101010000
+Used module:     \font_rom
+Removing unused module `\display_scanner'.
+Removed 1 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$src/led_matrix_core.sv:148$22 in module led_matrix_core.
+Marked 12 switch rules as full_case in process $proc$src/led_matrix_core.sv:0$14 in module led_matrix_core.
+Marked 1 switch rules as full_case in process $proc$src/led_matrix_core.sv:0$9 in module led_matrix_core.
+Marked 3 switch rules as full_case in process $proc$src/display_scanner.sv:43$32 in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Removed 1 dead cases from process $proc$src/display_scanner.sv:0$31 in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Marked 1 switch rules as full_case in process $proc$src/display_scanner.sv:0$31 in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Marked 1 switch rules as full_case in process $proc$src/font_rom.sv:0$2 in module font_rom.
+Removed 1 dead cases from process $proc$src/font_rom.sv:0$1 in module font_rom.
+Marked 1 switch rules as full_case in process $proc$src/font_rom.sv:0$1 in module font_rom.
+Removed a total of 2 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 10 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+Found async reset \rst_n in `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 2 switches.
+<suppressed ~22 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+     1/7: $0\state[2:0]
+     2/7: $0\scroll_cnt[23:0]
+     3/7: $0\msg_latched[0:0]
+     4/7: $0\col_in_char[2:0]
+     5/7: $0\char_buf[39:0]
+     6/7: $0\frame_buf[63:0]
+     7/7: $0\char_idx[2:0]
+Creating decoders for process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$14'.
+     1/12: $12\next_state[2:0]
+     2/12: $11\next_state[2:0]
+     3/12: $10\next_state[2:0]
+     4/12: $9\next_state[2:0]
+     5/12: $8\next_state[2:0]
+     6/12: $7\next_state[2:0]
+     7/12: $6\next_state[2:0]
+     8/12: $5\next_state[2:0]
+     9/12: $4\next_state[2:0]
+    10/12: $3\next_state[2:0]
+    11/12: $2\next_state[2:0]
+    12/12: $1\next_state[2:0]
+Creating decoders for process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+     1/1: $1\next_col_pixel[7:0]
+Creating decoders for process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+     1/4: $0\scan_cnt[15:0]
+     2/4: $0\row_out[7:0]
+     3/4: $0\col_out[7:0]
+     4/4: $0\col_idx[2:0]
+Creating decoders for process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:0$31'.
+     1/2: $1\col_onehot[7:0]
+     2/2: $1\cur_col_raw[7:0]
+Creating decoders for process `\font_rom.$proc$src/font_rom.sv:0$2'.
+     1/1: $1\glyph_bitmap[39:0]
+Creating decoders for process `\font_rom.$proc$src/font_rom.sv:0$1'.
+     1/1: $1\char_code[3:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\led_matrix_core.\next_state' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$14'.
+No latch inferred for signal `\led_matrix_core.\fsm_state' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+No latch inferred for signal `\led_matrix_core.\scroll_limit' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+No latch inferred for signal `\led_matrix_core.\scroll_tick' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+No latch inferred for signal `\led_matrix_core.\next_col_pixel' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+No latch inferred for signal `\led_matrix_core.\scanner_en' from process `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+No latch inferred for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\cur_col_raw' from process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:0$31'.
+No latch inferred for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\col_onehot' from process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:0$31'.
+No latch inferred for signal `\font_rom.\glyph_bitmap' from process `\font_rom.$proc$src/font_rom.sv:0$2'.
+No latch inferred for signal `\font_rom.\char_code' from process `\font_rom.$proc$src/font_rom.sv:0$1'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\led_matrix_core.\char_idx' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$271' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\state' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$272' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\frame_buf' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$273' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\char_buf' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$274' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\col_in_char' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$275' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\msg_latched' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$276' with positive edge clock and negative level reset.
+Creating register for signal `\led_matrix_core.\scroll_cnt' using process `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+  created $adff cell `$procdff$277' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\row_out' using process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+  created $adff cell `$procdff$278' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\col_out' using process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+  created $adff cell `$procdff$279' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\scan_cnt' using process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+  created $adff cell `$procdff$280' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.\col_idx' using process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+  created $adff cell `$procdff$281' with positive edge clock and negative level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+Removing empty process `led_matrix_core.$proc$src/led_matrix_core.sv:148$22'.
+Found and cleaned up 12 empty switches in `\led_matrix_core.$proc$src/led_matrix_core.sv:0$14'.
+Removing empty process `led_matrix_core.$proc$src/led_matrix_core.sv:0$14'.
+Found and cleaned up 1 empty switch in `\led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+Removing empty process `led_matrix_core.$proc$src/led_matrix_core.sv:0$9'.
+Found and cleaned up 2 empty switches in `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+Removing empty process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:43$32'.
+Found and cleaned up 1 empty switch in `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:0$31'.
+Removing empty process `$paramod\display_scanner\SCAN_DIV=16'1100001101010000.$proc$src/display_scanner.sv:0$31'.
+Found and cleaned up 1 empty switch in `\font_rom.$proc$src/font_rom.sv:0$2'.
+Removing empty process `font_rom.$proc$src/font_rom.sv:0$2'.
+Found and cleaned up 1 empty switch in `\font_rom.$proc$src/font_rom.sv:0$1'.
+Removing empty process `font_rom.$proc$src/font_rom.sv:0$1'.
+Cleaned up 24 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module led_matrix_core.
+<suppressed ~19 debug messages>
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+<suppressed ~2 debug messages>
+Optimizing module font_rom.
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module led_matrix_core.
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \led_matrix_core..
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Removed 7 unused cells and 90 unused wires.
+<suppressed ~10 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\display_scanner\SCAN_DIV=16'1100001101010000...
+Checking module font_rom...
+Checking module led_matrix_core...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~81 debug messages>
+Removed a total of 35 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$127.
+    dead port 2/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$145.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 2/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$153.
+    dead port 1/2 on $mux $procmux$162.
+    dead port 2/2 on $mux $procmux$165.
+    dead port 2/2 on $mux $procmux$167.
+    dead port 2/2 on $mux $procmux$176.
+    dead port 2/2 on $mux $procmux$178.
+    dead port 2/2 on $mux $procmux$186.
+    dead port 2/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$198.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$217.
+    dead port 2/2 on $mux $procmux$111.
+    dead port 2/2 on $mux $procmux$113.
+Removed 20 multiplexer ports.
+<suppressed ~12 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+    New ctrl vector for $pmux cell $procmux$61: $auto$opt_reduce.cc:134:opt_pmux$283
+    New ctrl vector for $pmux cell $procmux$71: { $auto$opt_reduce.cc:134:opt_pmux$285 $procmux$104_CMP $procmux$100_CMP }
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 2 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 0 unused cells and 58 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+    New ctrl vector for $pmux cell $procmux$220: { $procmux$105_CMP $procmux$104_CMP $procmux$100_CMP $auto$opt_reduce.cc:134:opt_pmux$287 }
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 1 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+4.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.6.23. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking $paramod\display_scanner\SCAN_DIV=16'1100001101010000.col_out as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+Not marking led_matrix_core.state as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+    Circuit seems to be self-resetting.
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$281 ($adff) from module $paramod\display_scanner\SCAN_DIV=16'1100001101010000 (D = $0\col_idx[2:0], Q = \col_idx).
+Adding EN signal on $procdff$277 ($adff) from module led_matrix_core (D = $0\scroll_cnt[23:0], Q = \scroll_cnt).
+Adding EN signal on $procdff$276 ($adff) from module led_matrix_core (D = \msg_sel, Q = \msg_latched).
+Adding EN signal on $procdff$275 ($adff) from module led_matrix_core (D = $0\col_in_char[2:0], Q = \col_in_char).
+Adding EN signal on $procdff$274 ($adff) from module led_matrix_core (D = \rom_glyph, Q = \char_buf).
+Adding EN signal on $procdff$273 ($adff) from module led_matrix_core (D = $0\frame_buf[63:0], Q = \frame_buf).
+Adding EN signal on $procdff$271 ($adff) from module led_matrix_core (D = $0\char_idx[2:0], Q = \char_idx).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 2 unused cells and 2 unused wires.
+<suppressed ~3 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+<suppressed ~4 debug messages>
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.8.23. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$auto$opt_dff.cc:195:make_patterns_logic$290 ($ne).
+Removed top 2 bits (of 3) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$add$src/display_scanner.sv:52$35 ($add).
+Removed top 15 bits (of 16) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$add$src/display_scanner.sv:54$36 ($add).
+Removed top 1 bits (of 3) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$procmux$256_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$procmux$257_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod\display_scanner\SCAN_DIV=16'1100001101010000.$procmux$258_CMP0 ($eq).
+Removed top 28 address bits (of 32) from memory init port font_rom.$auto$mem.cc:319:emit$40 ($auto$proc_rom.cc:150:do_switch$38).
+Removed top 28 address bits (of 32) from memory init port font_rom.$auto$mem.cc:319:emit$44 ($auto$proc_rom.cc:150:do_switch$42).
+Removed top 23 bits (of 24) from port B of cell led_matrix_core.$sub$src/led_matrix_core.sv:84$11 ($sub).
+Removed top 23 bits (of 24) from port B of cell led_matrix_core.$add$src/led_matrix_core.sv:185$27 ($add).
+Removed top 2 bits (of 3) from port B of cell led_matrix_core.$add$src/led_matrix_core.sv:196$29 ($add).
+Removed top 2 bits (of 3) from port B of cell led_matrix_core.$add$src/led_matrix_core.sv:198$30 ($add).
+Removed top 1 bits (of 3) from port B of cell led_matrix_core.$procmux$100_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell led_matrix_core.$procmux$104_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell led_matrix_core.$procmux$124 ($mux).
+Removed top 1 bits (of 3) from mux cell led_matrix_core.$procmux$134 ($mux).
+Removed top 2 bits (of 3) from mux cell led_matrix_core.$procmux$142 ($mux).
+Removed top 1 bits (of 3) from mux cell led_matrix_core.$procmux$159 ($mux).
+Removed top 2 bits (of 3) from port B of cell led_matrix_core.$procmux$199_CMP0 ($eq).
+Removed top 2 bits (of 3) from mux cell led_matrix_core.$procmux$215 ($mux).
+Removed top 1 bits (of 3) from port B of cell led_matrix_core.$procmux$229_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell led_matrix_core.$procmux$230_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell led_matrix_core.$procmux$231_CMP0 ($eq).
+Removed top 1 bits (of 3) from wire led_matrix_core.$10\next_state[2:0].
+Removed top 2 bits (of 3) from wire led_matrix_core.$2\next_state[2:0].
+Removed top 1 bits (of 3) from wire led_matrix_core.$7\next_state[2:0].
+Removed top 1 bits (of 3) from wire led_matrix_core.$9\next_state[2:0].
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000:
+  creating $macc model for $add$src/display_scanner.sv:52$35 ($add).
+  creating $macc model for $add$src/display_scanner.sv:54$36 ($add).
+  creating $alu model for $macc $add$src/display_scanner.sv:54$36.
+  creating $alu model for $macc $add$src/display_scanner.sv:52$35.
+  creating $alu model for $ge$src/display_scanner.sv:50$34 ($ge): new $alu
+  creating $alu cell for $ge$src/display_scanner.sv:50$34: $auto$alumacc.cc:485:replace_alu$332
+  creating $alu cell for $add$src/display_scanner.sv:52$35: $auto$alumacc.cc:485:replace_alu$341
+  creating $alu cell for $add$src/display_scanner.sv:54$36: $auto$alumacc.cc:485:replace_alu$344
+  created 3 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module font_rom:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module led_matrix_core:
+  creating $macc model for $add$src/led_matrix_core.sv:185$27 ($add).
+  creating $macc model for $add$src/led_matrix_core.sv:196$29 ($add).
+  creating $macc model for $add$src/led_matrix_core.sv:198$30 ($add).
+  creating $macc model for $sub$src/led_matrix_core.sv:84$11 ($sub).
+  creating $alu model for $macc $sub$src/led_matrix_core.sv:84$11.
+  creating $alu model for $macc $add$src/led_matrix_core.sv:198$30.
+  creating $alu model for $macc $add$src/led_matrix_core.sv:196$29.
+  creating $alu model for $macc $add$src/led_matrix_core.sv:185$27.
+  creating $alu model for $ge$src/led_matrix_core.sv:84$12 ($ge): new $alu
+  creating $alu cell for $ge$src/led_matrix_core.sv:84$12: $auto$alumacc.cc:485:replace_alu$348
+  creating $alu cell for $add$src/led_matrix_core.sv:185$27: $auto$alumacc.cc:485:replace_alu$361
+  creating $alu cell for $add$src/led_matrix_core.sv:196$29: $auto$alumacc.cc:485:replace_alu$364
+  creating $alu cell for $add$src/led_matrix_core.sv:198$30: $auto$alumacc.cc:485:replace_alu$367
+  creating $alu cell for $sub$src/led_matrix_core.sv:84$11: $auto$alumacc.cc:485:replace_alu$370
+  created 5 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~2 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.14.16. Finished OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 7
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 10
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 13
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 15
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 23
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 26
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 28
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 31
+font_rom.$auto$proc_rom.cc:150:do_switch$38: removing const-0 lane 39
+Performed a total of 1 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:150:do_switch$38'[0] in module `\font_rom': no output FF found.
+Checking read port `$auto$proc_rom.cc:150:do_switch$42'[0] in module `\font_rom': no output FF found.
+Checking read port address `$auto$proc_rom.cc:150:do_switch$38'[0] in module `\font_rom': no address FF found.
+Checking read port address `$auto$proc_rom.cc:150:do_switch$42'[0] in module `\font_rom': no address FF found.
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+<suppressed ~4 debug messages>
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+<suppressed ~12 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 5 unused cells and 14 unused wires.
+<suppressed ~7 debug messages>
+
+4.17.5. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:150:do_switch$38 in module \font_rom:
+  created 16 $dff cells and 0 static cells of width 31.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:150:do_switch$42 in module \font_rom:
+  created 16 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+<suppressed ~5 debug messages>
+Optimizing module led_matrix_core.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][1]$454:
+      Old ports: A=4'0011, B=4'0100, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [2] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [3] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [1] } = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][0]$451:
+      Old ports: A=4'0001, B=4'0010, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][5]$466:
+      Old ports: A=4'1001, B=4'0000, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447 [0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][5]$421:
+      Old ports: A=31'1000110101011001001110011100010, B=31'0110000101011001001101100111100, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [30:3] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] 14'01010110010011 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2:1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][4]$418:
+      Old ports: A=31'0110001101011001001101011000110, B=31'0011100010101000001100011111111, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [30:10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [8:1] } = { 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] 3'100 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] 8'00110011 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] 2'11 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][3]$415:
+      Old ports: A=31'1111111000100001100000101111111, B=31'1111110001010001001001011111110, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [30:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [6:1] } = { 6'111111 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] 2'00 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] 4'0001 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] 2'00 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] 6'111111 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][2]$412:
+      Old ports: A=31'1000001010100010100001001111111, B=31'0111110100011000001100010111110, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [6:1] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 5'11111 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][1]$409:
+      Old ports: A=31'1000001101011001001101011111111, B=31'1000000100001000000100001111111, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7]
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [30:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [6:0] } = { 6'100000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 2'10 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 3'100 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 2'00 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 2'10 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 8'01111111 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][3][0]$406:
+      Old ports: A=31'0000000000000000000000000000000, B=31'0000001000011111111000010000001, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [30:1] = { 6'000000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] 4'0000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] 4'0000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] 6'000000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][2]$457:
+      Old ports: A=4'0101, B=4'0110, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$a$443
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$a$443 [1:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$a$443 [3:2] = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][4]$463:
+      Old ports: A=4'0111, B=4'1000, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [3] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [0] }
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [2:1] = { $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [0] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][3][6]$469:
+      Old ports: A=4'1010, B=4'1011, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$a$449
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$a$449 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$a$449 [3:1] = 3'101
+  Optimizing cells in module \font_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$448:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$a$449, B=4'0000, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$b$438
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][3]$a$449 [0] }, B=2'00, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$b$438 [1:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$b$438 [3:2] = { $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$b$438 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$445:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446, B=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$a$437
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [3] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [0] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$a$446 [0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][2]$b$447 [0] }, Y={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$a$437 [3] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$a$437 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$a$437 [2] = $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][1]$a$437 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$442:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$a$443, B=4'0000, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$b$435
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][1]$a$443 [1:0] }, B=3'000, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$b$435 [2:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$b$435 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$439:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440, B=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [2] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [0] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$b$441 [0] }, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [2:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$400:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401, B=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [9] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] 2'11 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$a$401 [0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] 2'01 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][2]$b$402 [2:1] 1'0 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [10:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [5] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [3:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [30:27] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [23:16] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [14:11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [7:6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [4] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [10:9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [15] 7'1000011 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [3] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$397:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398, B=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [0] }, B={ 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] 3'010 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [7] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$b$399 [0] }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [21] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [16:15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [9:6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [30:26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [24:22] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [20:17] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [14:12] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [5:1] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [16] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [11] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [7] 6'011111 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$394:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395, B=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$a$395 [0] }, B={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][0]$b$396 [7] 2'11 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [30:14] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [12:10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [6:2] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] 5'00000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [9] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] 2'00 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] }
+  Optimizing cells in module \font_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$433:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434, B=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$b$435, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][0][0]$a$431
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [2:0], B=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$b$435 [2:0], Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][0][0]$a$431 [2:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][0][0]$a$431 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$391:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392, B=31'0000000000000000000000000000000, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [15] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [10:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [5] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][1]$a$392 [3:0] }, B=12'000000000000, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [5] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [3:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [30:27] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [23:16] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [14:12] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [7:6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [4] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [10:9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11] 4'0000 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [3] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$388:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389, B=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390, Y=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [9] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [9] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$a$389 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [16] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [21] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [16:15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [9:6] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [0] }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25:24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [22:20] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [18] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [16:13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [9:6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [30:26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [23] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [19] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [17] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [12] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [5:2] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [7] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] }
+  Optimizing cells in module \font_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$385:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386, B=$memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387, Y={ \glyph_bitmap [38:32] \glyph_bitmap [30:29] \glyph_bitmap [27] \glyph_bitmap [25:24] \glyph_bitmap [22:16] \glyph_bitmap [14] \glyph_bitmap [12:11] \glyph_bitmap [9:8] \glyph_bitmap [6:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [25:24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [22:20] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [18] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [16:13] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [7] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [11] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [9:6] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$a$386 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [10:9] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [2] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [26] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [10] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [24] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [0] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [15] 2'00 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [11:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [1] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [5] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][0][0]$b$387 [3:0] }, Y={ \glyph_bitmap [38:32] \glyph_bitmap [30:29] \glyph_bitmap [27] \glyph_bitmap [25:24] \glyph_bitmap [22] \glyph_bitmap [20:16] \glyph_bitmap [14] \glyph_bitmap [12:11] \glyph_bitmap [9:8] \glyph_bitmap [6:5] \glyph_bitmap [3:0] }
+      New connections: { \glyph_bitmap [21] \glyph_bitmap [4] } = { \glyph_bitmap [17] \glyph_bitmap [3] }
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+    Consolidated identical input bits for $mux cell $procmux$193:
+      Old ports: A=3'010, B=3'100, Y=$12\next_state[2:0]
+      New ports: A=2'01, B=2'10, Y=$12\next_state[2:0] [2:1]
+      New connections: $12\next_state[2:0] [0] = 1'0
+    New ctrl vector for $pmux cell $procmux$71: $procmux$100_CMP
+    New ctrl vector for $pmux cell $procmux$99: $procmux$100_CMP
+    Consolidated identical input bits for $mux cell $ternary$src/led_matrix_core.sv:83$10:
+      Old ports: A=24'100110001001011010000000, B=24'010011000100101101000000, Y=\scroll_limit
+      New ports: A=2'10, B=2'01, Y=\scroll_limit [7:6]
+      New connections: { \scroll_limit [23:8] \scroll_limit [5:0] } = { \scroll_limit [7:6] 1'0 \scroll_limit [7] 1'1 \scroll_limit [6] 2'00 \scroll_limit [7:6] 1'0 \scroll_limit [7:6] \scroll_limit [7] 1'1 \scroll_limit [6] 6'000000 }
+  Optimizing cells in module \led_matrix_core.
+    Consolidated identical input bits for $mux cell $procmux$205:
+      Old ports: A=3'000, B=$12\next_state[2:0], Y=$11\next_state[2:0]
+      New ports: A=2'00, B=$12\next_state[2:0] [2:1], Y=$11\next_state[2:0] [2:1]
+      New connections: $11\next_state[2:0] [0] = 1'0
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 28 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 5 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 0 unused cells and 42 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+<suppressed ~4 debug messages>
+Optimizing module led_matrix_core.
+<suppressed ~27 debug messages>
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$397:
+      Old ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] }, B={ 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] 3'010 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30:29] 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [21] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [22] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [23] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [9:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [19] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [30] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [24] }
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] 1'0 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] }, B={ 1'1 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] 3'010 $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] 1'1 }, Y={ $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [21] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [22] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [15] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [23] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [9:8] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [30] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [19] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][1][0]$b$390 [24] } = { $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [29] $memory$auto$proc_rom.cc:150:do_switch$38$rdmux[0][2][1]$a$398 [30] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$439:
+      Old ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1:0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1:0] $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [0] }, Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [2:0]
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1] }, B=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [1:0], Y=$memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [2:1]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][1][0]$a$434 [0] = $memory$auto$proc_rom.cc:150:do_switch$42$rdmux[0][2][0]$a$440 [0]
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 2 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 2 unused cells and 30 unused wires.
+<suppressed ~4 debug messages>
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \font_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \led_matrix_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+4.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+  Optimizing cells in module \font_rom.
+  Optimizing cells in module \led_matrix_core.
+Performed a total of 0 changes.
+
+4.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+Finding identical cells in module `\font_rom'.
+Finding identical cells in module `\led_matrix_core'.
+Removed a total of 0 cells.
+
+4.19.22. Executing OPT_SHARE pass.
+
+4.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+
+4.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+Optimizing module led_matrix_core.
+
+4.19.26. Finished OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$79aa992f2eb7f354d4aaf651790713cf239111fa\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$f42569e367821ad1b7d52f2d157a44ce80c766dc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_90_alu for cells of type $alu.
+Using template $paramod$d7387fdb214042e5ef2d69a3f74948694b4bb65e\_90_pmux for cells of type $pmux.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1517 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+<suppressed ~289 debug messages>
+Optimizing module font_rom.
+<suppressed ~6 debug messages>
+Optimizing module led_matrix_core.
+<suppressed ~487 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+<suppressed ~147 debug messages>
+Finding identical cells in module `\font_rom'.
+<suppressed ~57 debug messages>
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~204 debug messages>
+Removed a total of 136 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 103 unused cells and 710 unused wires.
+<suppressed ~106 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000' to `<abc-temp-dir>/input.blif'..
+Extracted 277 gates and 362 wires to a netlist network with 84 inputs and 36 outputs.
+
+4.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:             ORNOT cells:       27
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:                OR cells:       66
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:               XOR cells:       14
+ABC RESULTS:            ANDNOT cells:      110
+ABC RESULTS:        internal signals:      242
+ABC RESULTS:           input signals:       84
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\font_rom' to `<abc-temp-dir>/input.blif'..
+Extracted 86 gates and 92 wires to a netlist network with 4 inputs and 29 outputs.
+
+4.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:            ANDNOT cells:       18
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:               MUX cells:       44
+ABC RESULTS:        internal signals:       59
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:       29
+Removing temp directory.
+
+4.22.3. Extracting gate netlist of module `\led_matrix_core' to `<abc-temp-dir>/input.blif'..
+Extracted 469 gates and 605 wires to a netlist network with 134 inputs and 104 outputs.
+
+4.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        9
+ABC RESULTS:             ORNOT cells:       16
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               AND cells:       74
+ABC RESULTS:                OR cells:      107
+ABC RESULTS:               NOR cells:       21
+ABC RESULTS:              XNOR cells:       17
+ABC RESULTS:              NAND cells:       34
+ABC RESULTS:               XOR cells:       21
+ABC RESULTS:            ANDNOT cells:      135
+ABC RESULTS:        internal signals:      367
+ABC RESULTS:           input signals:      134
+ABC RESULTS:          output signals:      104
+Removing temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\display_scanner\SCAN_DIV=16'1100001101010000.
+Optimizing module font_rom.
+<suppressed ~2 debug messages>
+Optimizing module led_matrix_core.
+<suppressed ~1 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\display_scanner\SCAN_DIV=16'1100001101010000'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\font_rom'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\led_matrix_core'.
+<suppressed ~3 debug messages>
+Removed a total of 6 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\display_scanner\SCAN_DIV=16'1100001101010000..
+Finding unused cells or wires in module \font_rom..
+Finding unused cells or wires in module \led_matrix_core..
+Removed 1 unused cells and 616 unused wires.
+<suppressed ~9 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \led_matrix_core
+Used module:     $paramod\display_scanner\SCAN_DIV=16'1100001101010000
+Used module:     \font_rom
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \led_matrix_core
+Used module:     $paramod\display_scanner\SCAN_DIV=16'1100001101010000
+Used module:     \font_rom
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== $paramod\display_scanner\SCAN_DIV=16'1100001101010000 ===
+
+   Number of wires:                226
+   Number of wire bits:            351
+   Number of public wires:           8
+   Number of public wire bits:     102
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                284
+     $_ANDNOT_                     110
+     $_AND_                          6
+     $_DFFE_PN0P_                    3
+     $_DFF_PN0_                     32
+     $_MUX_                          8
+     $_NAND_                        12
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                       27
+     $_OR_                          65
+     $_XNOR_                         2
+     $_XOR_                         14
+
+=== font_rom ===
+
+   Number of wires:                 62
+   Number of wire bits:            103
+   Number of public wires:           3
+   Number of public wire bits:      44
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 88
+     $_ANDNOT_                      17
+     $_AND_                          7
+     $_MUX_                         44
+     $_NAND_                         4
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                        4
+     $_OR_                           5
+     $_XNOR_                         1
+     $_XOR_                          1
+
+=== led_matrix_core ===
+
+   Number of wires:                361
+   Number of wire bits:            662
+   Number of public wires:          20
+   Number of public wire bits:     231
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                575
+     $_ANDNOT_                     135
+     $_AND_                         74
+     $_DFFE_PN0N_                   41
+     $_DFFE_PN0P_                   94
+     $_DFF_PN0_                      3
+     $_MUX_                          3
+     $_NAND_                        34
+     $_NOR_                         20
+     $_NOT_                          8
+     $_ORNOT_                       16
+     $_OR_                         107
+     $_XNOR_                        17
+     $_XOR_                         21
+     $paramod\display_scanner\SCAN_DIV=16'1100001101010000      1
+     font_rom                        1
+
+=== design hierarchy ===
+
+   led_matrix_core                   1
+     $paramod\display_scanner\SCAN_DIV=16'1100001101010000      1
+     font_rom                        1
+
+   Number of wires:                649
+   Number of wire bits:           1116
+   Number of public wires:          31
+   Number of public wire bits:     377
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                945
+     $_ANDNOT_                     262
+     $_AND_                         87
+     $_DFFE_PN0N_                   41
+     $_DFFE_PN0P_                   97
+     $_DFF_PN0_                     35
+     $_MUX_                         55
+     $_NAND_                        50
+     $_NOR_                         26
+     $_NOT_                         12
+     $_ORNOT_                       47
+     $_OR_                         177
+     $_XNOR_                        20
+     $_XOR_                         36
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\display_scanner\SCAN_DIV=16'1100001101010000...
+Checking module font_rom...
+Checking module led_matrix_core...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\display_scanner\SCAN_DIV=16'1100001101010000...
+Checking module font_rom...
+Checking module led_matrix_core...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== $paramod\display_scanner\SCAN_DIV=16'1100001101010000 ===
+
+   Number of wires:                226
+   Number of wire bits:            351
+   Number of public wires:           8
+   Number of public wire bits:     102
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                284
+     $_ANDNOT_                     110
+     $_AND_                          6
+     $_DFFE_PN0P_                    3
+     $_DFF_PN0_                     32
+     $_MUX_                          8
+     $_NAND_                        12
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                       27
+     $_OR_                          65
+     $_XNOR_                         2
+     $_XOR_                         14
+
+=== font_rom ===
+
+   Number of wires:                 62
+   Number of wire bits:            103
+   Number of public wires:           3
+   Number of public wire bits:      44
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 88
+     $_ANDNOT_                      17
+     $_AND_                          7
+     $_MUX_                         44
+     $_NAND_                         4
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                        4
+     $_OR_                           5
+     $_XNOR_                         1
+     $_XOR_                          1
+
+=== led_matrix_core ===
+
+   Number of wires:                361
+   Number of wire bits:            662
+   Number of public wires:          20
+   Number of public wire bits:     231
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                575
+     $_ANDNOT_                     135
+     $_AND_                         74
+     $_DFFE_PN0N_                   41
+     $_DFFE_PN0P_                   94
+     $_DFF_PN0_                      3
+     $_MUX_                          3
+     $_NAND_                        34
+     $_NOR_                         20
+     $_NOT_                          8
+     $_ORNOT_                       16
+     $_OR_                         107
+     $_XNOR_                        17
+     $_XOR_                         21
+     $paramod\display_scanner\SCAN_DIV=16'1100001101010000      1
+     font_rom                        1
+
+=== design hierarchy ===
+
+   led_matrix_core                   1
+     $paramod\display_scanner\SCAN_DIV=16'1100001101010000      1
+     font_rom                        1
+
+   Number of wires:                649
+   Number of wire bits:           1116
+   Number of public wires:          31
+   Number of public wire bits:     377
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                945
+     $_ANDNOT_                     262
+     $_AND_                         87
+     $_DFFE_PN0N_                   41
+     $_DFFE_PN0P_                   97
+     $_DFF_PN0_                     35
+     $_MUX_                         55
+     $_NAND_                        50
+     $_NOR_                         26
+     $_NOT_                         12
+     $_ORNOT_                       47
+     $_OR_                         177
+     $_XNOR_                        20
+     $_XOR_                         36
+
+End of script. Logfile hash: 1ce0f954fb, CPU: user 0.94s system 0.01s, MEM: 21.07 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 22% 1x abc (0 sec), 20% 32x opt_expr (0 sec), ...

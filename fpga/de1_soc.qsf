@@ -1,0 +1,67 @@
+# =============================================================================
+# Intel Altera Quartus Settings File (.qsf)
+# Board : Terasic DE1-SoC (Cyclone V 5CSEMA5F31C6)
+# Top   : led_matrix_fpga_top
+# =============================================================================
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY led_matrix_fpga_top
+set_global_assignment -name VERILOG_INPUT_VERSION SYSTEMVERILOG_2005
+set_global_assignment -name VERILOG_MACRO "TARGET_ALTERA=1"
+
+# Portable core (UNCHANGED) + FPGA wrapper
+set_global_assignment -name SYSTEMVERILOG_FILE ../src/font_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../src/display_scanner.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../src/led_matrix_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tech_clk_gen.sv
+set_global_assignment -name SYSTEMVERILOG_FILE input_sync.sv
+set_global_assignment -name SYSTEMVERILOG_FILE led_matrix_fpga_top.sv
+set_global_assignment -name SDC_FILE de1_soc.sdc
+
+# Clock 50 MHz (CLOCK_50) & Active-Low Reset (KEY[0])
+set_location_assignment PIN_AF14 -to board_clk
+set_location_assignment PIN_AA14 -to btn_rst
+
+# 4 Slide Switches: SW[0]=en, SW[1]=pause, SW[2]=msg_sel, SW[3]=speed_sel
+set_location_assignment PIN_AB12 -to sw[0]
+set_location_assignment PIN_AC12 -to sw[1]
+set_location_assignment PIN_AF9  -to sw[2]
+set_location_assignment PIN_AF10 -to sw[3]
+
+# Red LEDs: LEDR[7:0]=row_out, LEDR[9]=pll_locked
+set_location_assignment PIN_V16  -to led_row[0]
+set_location_assignment PIN_W16  -to led_row[1]
+set_location_assignment PIN_V17  -to led_row[2]
+set_location_assignment PIN_V18  -to led_row[3]
+set_location_assignment PIN_W17  -to led_row[4]
+set_location_assignment PIN_W19  -to led_row[5]
+set_location_assignment PIN_Y19  -to led_row[6]
+set_location_assignment PIN_W20  -to led_row[7]
+set_location_assignment PIN_Y21  -to led_locked
+
+# GPIO_0[7:0] for Matrix Columns (col_out[7:0]) & GPIO_0[11:8] for unused an_n
+set_location_assignment PIN_AC18 -to led_col[0]
+set_location_assignment PIN_Y17  -to led_col[1]
+set_location_assignment PIN_AD17 -to led_col[2]
+set_location_assignment PIN_Y18  -to led_col[3]
+set_location_assignment PIN_AK16 -to led_col[4]
+set_location_assignment PIN_AK18 -to led_col[5]
+set_location_assignment PIN_AK19 -to led_col[6]
+set_location_assignment PIN_AJ19 -to led_col[7]
+set_location_assignment PIN_AJ17 -to an_n[0]
+set_location_assignment PIN_AJ16 -to an_n[1]
+set_location_assignment PIN_AH18 -to an_n[2]
+set_location_assignment PIN_AH17 -to an_n[3]
+
+# 7-Segment HEX0 (Active-Low FSM State 0..4)
+set_location_assignment PIN_AE26 -to hex0_n[0]
+set_location_assignment PIN_AE27 -to hex0_n[1]
+set_location_assignment PIN_AE28 -to hex0_n[2]
+set_location_assignment PIN_AG27 -to hex0_n[3]
+set_location_assignment PIN_AF28 -to hex0_n[4]
+set_location_assignment PIN_AG28 -to hex0_n[5]
+set_location_assignment PIN_AH28 -to hex0_n[6]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+
